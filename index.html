@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web App Desa Nanas | Halmahera Barat 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-2Z8GkpnYH7B1jR0lqj+oVwc2S8lZC8w+Y8s1EoSgO7E1yGQv3FKbqkQw0zzV+u4qQ9+oRZ7Sg3V8o7d4x5J4mQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Plus Jakarta Sans", "ui-sans-serif", "system-ui"] },
+            colors: {
+              sea: "#0A5EB0",
+              leaf: "#1B8E3F",
+              spice: "#7D5A50",
+              ink: "#0B1324",
+            },
+            boxShadow: {
+              soft: "0 14px 40px rgba(11, 19, 36, 0.12)",
+            },
+            borderRadius: {
+              xl2: "20px",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+      .hero-overlay {
+        background: radial-gradient(1200px 600px at 50% 40%, rgba(10, 94, 176, 0.35), rgba(11, 19, 36, 0.78));
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .bird {
+        position: absolute;
+        top: 18%;
+        left: -10%;
+        width: 120px;
+        opacity: 0.65;
+        animation: fly 18s linear infinite;
+      }
+      .bird:nth-child(2) {
+        top: 28%;
+        animation-duration: 24s;
+        opacity: 0.5;
+        transform: scale(0.85);
+      }
+      @keyframes fly {
+        0% {
+          transform: translateX(0) translateY(0);
+        }
+        100% {
+          transform: translateX(140vw) translateY(-18px);
+        }
+      }
+      .masonry {
+        column-count: 1;
+        column-gap: 1rem;
+      }
+      @media (min-width: 640px) {
+        .masonry {
+          column-count: 2;
+        }
+      }
+      @media (min-width: 1024px) {
+        .masonry {
+          column-count: 3;
+        }
+      }
+      .masonry > div {
+        break-inside: avoid;
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800">
+    <div
+      x-data="desaNanasApp()"
+      x-init="init()"
+      class="min-h-screen"
+    >
+      <header class="fixed inset-x-0 top-0 z-50">
+        <div class="glass border-b border-white/60">
+          <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+            <a href="#" class="flex items-center gap-3">
+              <div class="grid h-10 w-10 place-items-center rounded-xl bg-sea text-white shadow-soft">
+                <i class="fa-solid fa-anchor"></i>
+              </div>
+              <div class="leading-tight">
+                <div class="text-sm font-semibold text-ink sm:text-base">Desa Nanas</div>
+                <div class="text-[11px] text-slate-600 sm:text-xs">Desa Pesisir Produktif dan Sejahtera</div>
+              </div>
+            </a>
+            <div class="hidden items-center gap-3 md:flex">
+              <div class="rounded-xl border border-white/70 bg-white/60 px-3 py-2 text-sm">
+                <div class="flex items-center gap-2">
+                  <i class="fa-regular fa-clock text-sea"></i>
+                  <span class="font-medium" x-text="timeLabel"></span>
+                </div>
+              </div>
+              <div class="rounded-xl border border-white/70 bg-white/60 px-3 py-2 text-sm">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-cloud-sun text-leaf"></i>
+                  <span class="font-medium">Ibu Selatan</span>
+                  <span class="text-slate-600">28°C • Cerah</span>
+                </div>
+              </div>
+              <div class="relative" x-data="{open:false}">
+                <button
+                  class="flex items-center gap-2 rounded-xl border border-white/70 bg-white/60 px-3 py-2 text-sm font-medium hover:bg-white"
+                  @click="open = !open"
+                  type="button"
+                >
+                  <i class="fa-solid fa-language text-sea"></i>
+                  <span x-text="languageLabel"></span>
+                  <i class="fa-solid fa-chevron-down text-[11px] text-slate-500"></i>
+                </button>
+                <div
+                  x-show="open"
+                  @click.outside="open = false"
+                  x-transition
+                  class="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-soft"
+                >
+                  <button class="w-full px-4 py-3 text-left text-sm hover:bg-slate-50" @click="setLanguage('id'); open=false" type="button">
+                    Bahasa Indonesia
+                  </button>
+                  <button class="w-full px-4 py-3 text-left text-sm hover:bg-slate-50" @click="setLanguage('en'); open=false" type="button">
+                    English
+                  </button>
+                </div>
+              </div>
+              <a
+                href="#"
+                class="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white shadow-soft hover:bg-slate-900"
+              >
+                <i class="fa-solid fa-right-to-bracket mr-2"></i>
+                Login Admin
+              </a>
+            </div>
+            <button
+              class="inline-flex items-center justify-center rounded-xl border border-white/70 bg-white/60 p-2.5 text-slate-700 hover:bg-white md:hidden"
+              @click="mobileOpen = true"
+              type="button"
+              aria-label="Buka menu"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+          <nav class="hidden md:block">
+            <div class="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:px-8">
+              <div class="flex flex-wrap items-center gap-x-1 gap-y-2 rounded-xl border border-white/70 bg-white/60 px-2 py-2">
+                <template x-for="item in navItems" :key="item.label">
+                  <a
+                    :href="item.href"
+                    class="group inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-white"
+                  >
+                    <i class="text-sea" :class="item.icon"></i>
+                    <span x-text="item.label"></span>
+                  </a>
+                </template>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <div
+        x-show="mobileOpen"
+        x-transition.opacity
+        class="fixed inset-0 z-50 bg-slate-950/45"
+        @click="mobileOpen = false"
+      ></div>
+      <aside
+        x-show="mobileOpen"
+        x-transition
+        class="fixed left-0 top-0 z-[60] h-full w-[86%] max-w-sm bg-white shadow-soft"
+        @keydown.escape.window="mobileOpen = false"
+      >
+        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <div class="flex items-center gap-3">
+            <div class="grid h-10 w-10 place-items-center rounded-xl bg-sea text-white shadow-soft">
+              <i class="fa-solid fa-anchor"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="text-sm font-semibold text-ink">Desa Nanas</div>
+              <div class="text-[11px] text-slate-600">Halmahera Barat • 2026</div>
+            </div>
+          </div>
+          <button
+            class="rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-50"
+            @click="mobileOpen = false"
+            type="button"
+            aria-label="Tutup menu"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="px-5 py-4">
+          <div class="mb-4 grid gap-2">
+            <div class="rounded-xl bg-slate-50 px-4 py-3 text-sm">
+              <div class="flex items-center gap-2">
+                <i class="fa-regular fa-clock text-sea"></i>
+                <span class="font-semibold" x-text="timeLabel"></span>
+              </div>
+            </div>
+            <div class="rounded-xl bg-slate-50 px-4 py-3 text-sm">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-cloud-sun text-leaf"></i>
+                <span class="font-semibold">Cuaca</span>
+                <span class="text-slate-600">28°C • Cerah</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid gap-1">
+            <template x-for="item in navItems" :key="item.label">
+              <a
+                :href="item.href"
+                class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                @click="mobileOpen = false"
+              >
+                <i class="w-5 text-sea" :class="item.icon"></i>
+                <span x-text="item.label"></span>
+              </a>
+            </template>
+          </div>
+          <div class="mt-4 grid gap-2">
+            <button
+              class="rounded-xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold hover:bg-slate-50"
+              @click="toggleLanguage()"
+              type="button"
+            >
+              <i class="fa-solid fa-language mr-2 text-sea"></i>
+              <span x-text="languageLabel"></span>
+            </button>
+            <a
+              href="#"
+              class="rounded-xl bg-ink px-4 py-3 text-center text-sm font-semibold text-white shadow-soft hover:bg-slate-900"
+            >
+              <i class="fa-solid fa-right-to-bracket mr-2"></i>
+              Login Admin
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="pt-[118px] md:pt-[138px]">
+        <section id="beranda" class="relative">
+          <div class="swiper heroSwiper h-[82vh] min-h-[560px] w-full">
+            <div class="swiper-wrapper">
+              <div
+                class="swiper-slide"
+                style="
+                  background-image: url('https://picsum.photos/id/1011/2400/1400');
+                  background-size: cover;
+                  background-position: center;
+                "
+              ></div>
+              <div
+                class="swiper-slide"
+                style="
+                  background-image: url('https://picsum.photos/id/1025/2400/1400');
+                  background-size: cover;
+                  background-position: center;
+                "
+              ></div>
+              <div
+                class="swiper-slide"
+                style="
+                  background-image: url('https://picsum.photos/id/1069/2400/1400');
+                  background-size: cover;
+                  background-position: center;
+                "
+              ></div>
+            </div>
+            <div class="swiper-button-prev text-white"></div>
+            <div class="swiper-button-next text-white"></div>
+          </div>
+
+          <div class="pointer-events-none absolute inset-0 hero-overlay"></div>
+          <div class="pointer-events-none absolute inset-0">
+            <svg class="bird" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M10 40C35 18 62 20 92 40C115 55 135 52 155 40C172 30 185 27 195 30" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <path d="M10 40C35 12 62 14 92 40" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+            </svg>
+            <svg class="bird" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M10 40C35 18 62 20 92 40C115 55 135 52 155 40C172 30 185 27 195 30" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <path d="M10 40C35 12 62 14 92 40" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+            </svg>
+          </div>
+
+          <div class="absolute inset-0">
+            <div class="mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl">
+                <div
+                  data-aos="fade-up"
+                  class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white"
+                >
+                  <i class="fa-solid fa-location-dot text-white"></i>
+                  <span>Desa Nanas • Kecamatan Ibu Selatan • Halmahera Barat • Maluku Utara</span>
+                </div>
+                <h1
+                  data-aos="fade-up"
+                  data-aos-delay="100"
+                  class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl"
+                >
+                  Selamat Datang di Website Resmi Desa Nanas
+                </h1>
+                <p
+                  data-aos="fade-up"
+                  data-aos-delay="160"
+                  class="mt-4 text-base text-white/90 sm:text-lg"
+                >
+                  Desa pesisir dengan potensi perikanan dan hasil perkebunan unggulan: kelapa, cengkeh, dan pala.
+                </p>
+                <div data-aos="fade-up" data-aos-delay="220" class="mt-7 flex flex-wrap gap-3">
+                  <a
+                    href="#potensi"
+                    class="rounded-xl bg-sea px-5 py-3 text-sm font-semibold text-white shadow-soft hover:bg-[#084f93]"
+                  >
+                    <i class="fa-solid fa-compass mr-2"></i>
+                    Lihat Potensi
+                  </a>
+                  <a
+                    href="#layanan"
+                    class="rounded-xl bg-white/15 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
+                  >
+                    <i class="fa-solid fa-file-signature mr-2"></i>
+                    Pelayanan Online
+                  </a>
+                  <a
+                    href="#profil"
+                    class="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink shadow-soft hover:bg-slate-100"
+                  >
+                    <i class="fa-solid fa-landmark mr-2 text-sea"></i>
+                    Profil Desa
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 160" xmlns="http://www.w3.org/2000/svg" class="w-full">
+              <path
+                fill="#F8FAFC"
+                d="M0,96L60,101.3C120,107,240,117,360,106.7C480,96,600,64,720,58.7C840,53,960,75,1080,90.7C1200,107,1320,117,1380,122.7L1440,128L1440,160L1380,160C1320,160,1200,160,1080,160C960,160,840,160,720,160C600,160,480,160,360,160C240,160,120,160,60,160L0,160Z"
+              ></path>
+            </svg>
+          </div>
+        </section>
+
+        <section class="-mt-10 pb-10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+              <template x-for="stat in stats" :key="stat.label">
+                <div
+                  class="rounded-xl2 bg-white p-4 shadow-soft ring-1 ring-slate-100"
+                  data-aos="fade-up"
+                >
+                  <div class="flex items-start justify-between">
+                    <div class="grid h-11 w-11 place-items-center rounded-2xl bg-slate-50 text-sea">
+                      <i :class="stat.icon"></i>
+                    </div>
+                    <span class="rounded-full bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-600">2026</span>
+                  </div>
+                  <div class="mt-3 text-2xl font-extrabold text-ink" x-text="stat.current"></div>
+                  <div class="mt-1 text-sm font-semibold text-slate-600" x-text="stat.label"></div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <section id="profil" class="py-10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div class="lg:col-span-5" data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-ink">Profil Singkat Desa</h2>
+                <p class="mt-3 text-slate-600">
+                  Desa Nanas berada di Kecamatan Ibu Selatan, Kabupaten Halmahera Barat, Provinsi Maluku Utara.
+                  Website ini memadukan identitas maritim dan perkebunan lokal untuk menyajikan informasi desa, pelayanan digital,
+                  serta promosi potensi wisata dan UMKM.
+                </p>
+                <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-xl2 bg-white p-4 ring-1 ring-slate-100 shadow-soft">
+                    <div class="text-xs font-semibold text-slate-500">Konsep</div>
+                    <div class="mt-1 font-bold text-ink">Maritim • Perkebunan • UMKM</div>
+                  </div>
+                  <div class="rounded-xl2 bg-white p-4 ring-1 ring-slate-100 shadow-soft">
+                    <div class="text-xs font-semibold text-slate-500">Target</div>
+                    <div class="mt-1 font-bold text-ink">Warga • Wisatawan • Investor</div>
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-7" data-aos="fade-up" data-aos-delay="120">
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100">
+                    <div class="flex items-center gap-3">
+                      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-[#EAF3FF] text-sea">
+                        <i class="fa-solid fa-fish-fins"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-ink">Identitas Nelayan</div>
+                        <div class="text-sm text-slate-600">Biru laut sebagai karakter pesisir</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100">
+                    <div class="flex items-center gap-3">
+                      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-[#E8F7EE] text-leaf">
+                        <i class="fa-solid fa-seedling"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-ink">Pertanian & Kebun</div>
+                        <div class="text-sm text-slate-600">Kelapa, cengkeh, pala, dan hasil kebun</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100">
+                    <div class="flex items-center gap-3">
+                      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-[#F6EFEA] text-spice">
+                        <i class="fa-solid fa-mortar-pestle"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-ink">Rempah Unggulan</div>
+                        <div class="text-sm text-slate-600">Nuansa coklat alami: cengkeh & pala</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100">
+                    <div class="flex items-center gap-3">
+                      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-slate-50 text-ink">
+                        <i class="fa-solid fa-shield-heart"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-ink">Pelayanan Modern</div>
+                        <div class="text-sm text-slate-600">Bersih, profesional, responsif</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="potensi" class="py-10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-ink">Potensi Utama Desa</h2>
+                <p class="mt-2 text-slate-600">Ringkasan komoditas dan kekuatan lokal Desa Nanas.</p>
+              </div>
+              <div class="flex items-center gap-2" data-aos="fade-up" data-aos-delay="80">
+                <span class="text-sm font-semibold text-slate-600">Efek:</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-soft ring-1 ring-slate-100">
+                  Hover zoom
+                </span>
+              </div>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <template x-for="p in potentials" :key="p.title">
+                <div
+                  class="group rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-[0_18px_55px_rgba(11,19,36,0.14)]"
+                  data-aos="zoom-in"
+                >
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="grid h-12 w-12 place-items-center rounded-2xl" :class="p.badge">
+                      <i class="text-lg" :class="p.icon"></i>
+                    </div>
+                    <div class="rounded-full bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-600 group-hover:bg-slate-100">
+                      Unggulan
+                    </div>
+                  </div>
+                  <div class="mt-4 text-lg font-extrabold text-ink" x-text="p.title"></div>
+                  <ul class="mt-3 space-y-2 text-sm text-slate-600">
+                    <template x-for="it in p.items" :key="it">
+                      <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-circle-check mt-0.5 text-[13px]" :class="p.check"></i>
+                        <span x-text="it"></span>
+                      </li>
+                    </template>
+                  </ul>
+                </div>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <section id="dashboard" class="py-10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="rounded-xl2 bg-white p-6 shadow-soft ring-1 ring-slate-100">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div data-aos="fade-up">
+                  <h2 class="text-2xl font-extrabold text-ink">Dashboard Hasil Produksi</h2>
+                  <p class="mt-1 text-slate-600">Grafik contoh (dummy) untuk ilustrasi UI.</p>
+                </div>
+                <div class="grid w-full gap-2 sm:grid-cols-3 sm:gap-3 lg:w-auto" data-aos="fade-up" data-aos-delay="120">
+                  <select
+                    class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none focus:border-sea"
+                    x-model="filters.year"
+                    @change="updateCharts()"
+                  >
+                    <template x-for="y in yearOptions" :key="y">
+                      <option :value="y" x-text="y"></option>
+                    </template>
+                  </select>
+                  <select
+                    class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none focus:border-sea"
+                    x-model="filters.type"
+                    @change="updateCharts()"
+                  >
+                    <option value="kelapa">Kelapa</option>
+                    <option value="cengkeh">Cengkeh</option>
+                    <option value="pala">Pala</option>
+                    <option value="laut">Hasil Laut</option>
+                  </select>
+                  <select
+                    class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none focus:border-sea"
+                    x-model="filters.period"
+                    @change="updateCharts()"
+                  >
+                    <option value="bulan">Per Bulan</option>
+                    <option value="tahun">Per Tahun</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mt-6 grid gap-5 lg:grid-cols-2">
+                <div class="rounded-xl2 bg-slate-50 p-4">
+                  <div class="mb-3 flex items-center justify-between">
+                    <div class="text-sm font-extrabold text-ink">Produksi</div>
+                    <div class="text-xs font-semibold text-slate-600" x-text="chartLabel"></div>
+                  </div>
+                  <div class="relative h-[260px]">
+                    <canvas id="productionChart" class="block h-full w-full"></canvas>
+                  </div>
+                </div>
+                <div class="rounded-xl2 bg-slate-50 p-4">
+                  <div class="mb-3 flex items-center justify-between">
+                    <div class="text-sm font-extrabold text-ink">Pendapatan Masyarakat</div>
+                    <div class="text-xs font-semibold text-slate-600">Estimasi</div>
+                  </div>
+                  <div class="relative h-[260px]">
+                    <canvas id="incomeChart" class="block h-full w-full"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="nelayan" class="py-10">
+          <div class="bg-sea">
+            <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+              <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+                <div class="lg:col-span-5" data-aos="fade-up">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20">
+                    <i class="fa-solid fa-water"></i>
+                    <span>Section Nelayan</span>
+                  </div>
+                  <h2 class="mt-4 text-3xl font-extrabold text-white">Data & Aktivitas Nelayan</h2>
+                  <p class="mt-3 text-white/85">
+                    Tampilkan jumlah kapal, alat tangkap, lokasi tangkap, cuaca laut, serta galeri aktivitas.
+                    Area ini cocok dipadukan dengan peta untuk zona perairan.
+                  </p>
+                  <div class="mt-6 grid gap-3 sm:grid-cols-2">
+                    <div class="rounded-xl2 bg-white/10 p-4 ring-1 ring-white/20">
+                      <div class="text-xs font-semibold text-white/80">Jumlah Kapal</div>
+                      <div class="mt-1 text-2xl font-extrabold text-white">38</div>
+                    </div>
+                    <div class="rounded-xl2 bg-white/10 p-4 ring-1 ring-white/20">
+                      <div class="text-xs font-semibold text-white/80">Nelayan Aktif</div>
+                      <div class="mt-1 text-2xl font-extrabold text-white">210</div>
+                    </div>
+                    <div class="rounded-xl2 bg-white/10 p-4 ring-1 ring-white/20">
+                      <div class="text-xs font-semibold text-white/80">Cuaca Laut</div>
+                      <div class="mt-1 text-lg font-extrabold text-white">Tenang • 1.2m</div>
+                    </div>
+                    <div class="rounded-xl2 bg-white/10 p-4 ring-1 ring-white/20">
+                      <div class="text-xs font-semibold text-white/80">Alat Tangkap</div>
+                      <div class="mt-1 text-lg font-extrabold text-white">Pancing • Jaring</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="lg:col-span-7" data-aos="fade-up" data-aos-delay="120">
+                  <div class="overflow-hidden rounded-xl2 bg-white/10 ring-1 ring-white/20">
+                    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                      <div class="text-sm font-extrabold text-white">Peta Area Laut (Embed)</div>
+                      <div class="text-xs font-semibold text-white/75">OpenStreetMap</div>
+                    </div>
+                    <iframe
+                      title="Peta Perairan Halmahera Barat"
+                      class="h-[360px] w-full"
+                      src="https://www.openstreetmap.org/export/embed.html?bbox=127.35%2C1.08%2C127.70%2C1.27&layer=mapnik"
+                      style="border: 0"
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-xl2 bg-white/10 p-5 ring-1 ring-white/20">
+                      <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-camera-retro text-white"></i>
+                        <div>
+                          <div class="font-extrabold text-white">Foto Aktivitas</div>
+                          <div class="text-sm text-white/80">Tangkapan & bongkar muat</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="rounded-xl2 bg-white/10 p-5 ring-1 ring-white/20">
+                      <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-cloud-bolt text-white"></i>
+                        <div>
+                          <div class="font-extrabold text-white">Info Cuaca</div>
+                          <div class="text-sm text-white/80">Integrasi API kedepan</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="layanan" class="py-10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-ink">Layanan Digital Desa</h2>
+                <p class="mt-2 text-slate-600">Akses cepat layanan administrasi dan pengaduan.</p>
+              </div>
+              <a
+                href="#"
+                class="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white shadow-soft hover:bg-slate-900"
+                data-aos="fade-up"
+                data-aos-delay="80"
+              >
+                <i class="fa-solid fa-layer-group mr-2"></i>
+                Semua Layanan
+              </a>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <template x-for="s in services" :key="s.title">
+                <div
+                  class="rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100"
+                  data-aos="fade-up"
+                >
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="grid h-12 w-12 place-items-center rounded-2xl bg-slate-50 text-sea">
+                      <i class="text-lg" :class="s.icon"></i>
+                    </div>
+                    <span class="rounded-full bg-[#E8F7EE] px-3 py-1 text-[11px] font-extrabold text-leaf">Online</span>
+                  </div>
+                  <div class="mt-4 text-lg font-extrabold text-ink" x-text="s.title"></div>
+                  <p class="mt-2 text-sm text-slate-600" x-text="s.desc"></p>
+                  <div class="mt-4">
+                    <a
+                      href="#"
+                      class="inline-flex items-center gap-2 rounded-xl bg-sea px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#084f93]"
+                    >
+                      Ajukan
+                      <i class="fa-solid fa-arrow-right text-[12px]"></i>
+                    </a>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <section id="berita" class="py-10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-ink">Berita Desa</h2>
+                <p class="mt-2 text-slate-600">Tampilan seperti portal berita, dengan kategori dan ringkasan.</p>
+              </div>
+              <div class="flex flex-wrap gap-2" data-aos="fade-up" data-aos-delay="80">
+                <template x-for="c in newsCategories" :key="c">
+                  <button
+                    type="button"
+                    class="rounded-full px-4 py-2 text-xs font-extrabold shadow-soft ring-1 ring-slate-100"
+                    :class="newsFilter === c ? 'bg-ink text-white' : 'bg-white text-slate-700 hover:bg-slate-50'"
+                    @click="newsFilter = c"
+                    x-text="c"
+                  ></button>
+                </template>
+              </div>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <template x-for="n in filteredNews" :key="n.title">
+                <article class="overflow-hidden rounded-xl2 bg-white shadow-soft ring-1 ring-slate-100" data-aos="fade-up">
+                  <div class="h-44 w-full bg-slate-200" :style="`background-image:url('${n.image}'); background-size:cover; background-position:center;`"></div>
+                  <div class="p-5">
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="rounded-full bg-slate-50 px-3 py-1 text-[11px] font-extrabold text-slate-700" x-text="n.category"></span>
+                      <span class="text-xs font-semibold text-slate-500" x-text="n.date"></span>
+                    </div>
+                    <h3 class="mt-3 text-lg font-extrabold text-ink" x-text="n.title"></h3>
+                    <p class="mt-2 text-sm text-slate-600" x-text="n.excerpt"></p>
+                    <a href="#" class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-sea hover:underline">
+                      Baca selengkapnya
+                      <i class="fa-solid fa-arrow-right text-[12px]"></i>
+                    </a>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <section id="galeri" class="py-10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-ink">Galeri Desa</h2>
+                <p class="mt-2 text-slate-600">Grid masonry untuk foto, video drone, panorama, dan kegiatan.</p>
+              </div>
+              <div class="flex flex-wrap gap-2" data-aos="fade-up" data-aos-delay="80">
+                <template x-for="g in galleryFilters" :key="g">
+                  <button
+                    type="button"
+                    class="rounded-full px-4 py-2 text-xs font-extrabold shadow-soft ring-1 ring-slate-100"
+                    :class="galleryFilter === g ? 'bg-sea text-white' : 'bg-white text-slate-700 hover:bg-slate-50'"
+                    @click="galleryFilter = g"
+                    x-text="g"
+                  ></button>
+                </template>
+              </div>
+            </div>
+            <div class="masonry mt-6">
+              <template x-for="g in filteredGallery" :key="g.src">
+                <div class="overflow-hidden rounded-xl2 bg-white shadow-soft ring-1 ring-slate-100">
+                  <div class="relative">
+                    <div class="h-[220px] w-full bg-slate-200" :style="`background-image:url('${g.src}'); background-size:cover; background-position:center;`"></div>
+                    <div class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-[11px] font-extrabold text-ink">
+                      <i class="fa-solid fa-tag text-sea"></i>
+                      <span x-text="g.tag"></span>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <div class="text-sm font-extrabold text-ink" x-text="g.title"></div>
+                    <div class="mt-1 text-xs font-semibold text-slate-600" x-text="g.caption"></div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <section id="kontak" class="py-10">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+              <div class="lg:col-span-5" data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-ink">Kontak & Lokasi</h2>
+                <p class="mt-2 text-slate-600">Kantor Desa, sekolah, masjid, area kebun, dan titik wisata dapat ditandai pada peta.</p>
+                <div class="mt-5 grid gap-3">
+                  <div class="rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100">
+                    <div class="flex items-start gap-3">
+                      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-slate-50 text-sea">
+                        <i class="fa-solid fa-building-columns"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-ink">Kantor Desa Nanas</div>
+                        <div class="mt-1 text-sm text-slate-600">Kec. Ibu Selatan, Halmahera Barat, Maluku Utara</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100">
+                    <div class="flex items-start gap-3">
+                      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-slate-50 text-leaf">
+                        <i class="fa-solid fa-phone"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-ink">Telepon / WhatsApp</div>
+                        <div class="mt-1 text-sm text-slate-600">+62 8xx-xxxx-xxxx</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rounded-xl2 bg-white p-5 shadow-soft ring-1 ring-slate-100">
+                    <div class="flex items-start gap-3">
+                      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-slate-50 text-spice">
+                        <i class="fa-solid fa-envelope"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-ink">Email</div>
+                        <div class="mt-1 text-sm text-slate-600">info@desananas.id</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-7" data-aos="fade-up" data-aos-delay="120">
+                <div class="overflow-hidden rounded-xl2 bg-white shadow-soft ring-1 ring-slate-100">
+                  <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                    <div class="text-sm font-extrabold text-ink">Peta Interaktif (Embed)</div>
+                    <a href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer" class="text-xs font-semibold text-sea hover:underline">
+                      Buka di OSM
+                    </a>
+                  </div>
+                  <iframe
+                    title="Peta Desa Nanas"
+                    class="h-[420px] w-full"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=127.47%2C1.12%2C127.62%2C1.22&layer=mapnik"
+                    style="border: 0"
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="bg-ink text-white">
+          <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <div class="flex items-center gap-3">
+                  <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/10">
+                    <i class="fa-solid fa-anchor text-white"></i>
+                  </div>
+                  <div>
+                    <div class="text-lg font-extrabold">Desa Nanas</div>
+                    <div class="text-xs text-white/70">Halmahera Barat • Maluku Utara</div>
+                  </div>
+                </div>
+                <p class="mt-4 text-sm text-white/80">
+                  Website desa modern dengan nuansa maritim dan perkebunan lokal: potensi hasil alam, layanan masyarakat, wisata, UMKM, dan informasi desa.
+                </p>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold">Menu Cepat</div>
+                <div class="mt-4 grid gap-2 text-sm text-white/80">
+                  <a href="#profil" class="hover:text-white">Profil Desa</a>
+                  <a href="#potensi" class="hover:text-white">Potensi</a>
+                  <a href="#layanan" class="hover:text-white">Layanan Digital</a>
+                  <a href="#berita" class="hover:text-white">Berita</a>
+                </div>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold">Kontak</div>
+                <div class="mt-4 grid gap-2 text-sm text-white/80">
+                  <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-white/85"></i>
+                    <span>Kec. Ibu Selatan</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-phone text-white/85"></i>
+                    <span>+62 8xx-xxxx-xxxx</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-white/85"></i>
+                    <span>info@desananas.id</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold">Media Sosial</div>
+                <div class="mt-4 flex gap-3">
+                  <a href="#" class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 hover:bg-white/15" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                  </a>
+                  <a href="#" class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 hover:bg-white/15" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                  </a>
+                  <a href="#" class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 hover:bg-white/15" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/70">
+              <div>© 2026 Desa Nanas</div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-leaf"></span>
+                <span>Nuansa maritim & perkebunan</span>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+      function desaNanasApp() {
+        return {
+          mobileOpen: false,
+          language: "id",
+          timeLabel: "",
+          navItems: [
+            { label: "Beranda", href: "#beranda", icon: "fa-solid fa-house" },
+            { label: "Profil Desa", href: "#profil", icon: "fa-solid fa-landmark" },
+            { label: "Berita", href: "#berita", icon: "fa-regular fa-newspaper" },
+            { label: "Potensi Desa", href: "#potensi", icon: "fa-solid fa-mountain-sun" },
+            { label: "Nelayan", href: "#nelayan", icon: "fa-solid fa-fish-fins" },
+            { label: "Pertanian", href: "#potensi", icon: "fa-solid fa-wheat-awn" },
+            { label: "UMKM", href: "#layanan", icon: "fa-solid fa-store" },
+            { label: "Wisata", href: "#galeri", icon: "fa-solid fa-map-location-dot" },
+            { label: "Galeri", href: "#galeri", icon: "fa-regular fa-images" },
+            { label: "Kontak", href: "#kontak", icon: "fa-solid fa-phone" },
+          ],
+          stats: [
+            { label: "Jumlah Penduduk", icon: "fa-solid fa-users", value: 1870, current: "0" },
+            { label: "Jumlah KK", icon: "fa-solid fa-house", value: 463, current: "0" },
+            { label: "Nelayan Aktif", icon: "fa-solid fa-fish-fins", value: 210, current: "0" },
+            { label: "Produksi Kelapa", icon: "fa-solid fa-tree", value: 1280, current: "0" },
+            { label: "Produksi Cengkeh", icon: "fa-solid fa-leaf", value: 340, current: "0" },
+            { label: "Produksi Pala", icon: "fa-solid fa-seedling", value: 290, current: "0" },
+          ],
+          potentials: [
+            {
+              title: "🎣 Hasil Laut",
+              icon: "fa-solid fa-fish",
+              badge: "bg-[#EAF3FF] text-sea",
+              check: "text-sea",
+              items: ["Ikan lokal", "Tuna", "Cakalang", "Hasil tangkap harian"],
+            },
+            {
+              title: "🌴 Kelapa",
+              icon: "fa-solid fa-tree",
+              badge: "bg-[#E8F7EE] text-leaf",
+              check: "text-leaf",
+              items: ["Kelapa mentah", "Kopra", "Minyak kelapa", "Produk turunan"],
+            },
+            {
+              title: "🌿 Cengkeh",
+              icon: "fa-solid fa-leaf",
+              badge: "bg-[#F6EFEA] text-spice",
+              check: "text-spice",
+              items: ["Panen tahunan", "Pengeringan", "Distribusi", "Standarisasi mutu"],
+            },
+            {
+              title: "🌰 Pala",
+              icon: "fa-solid fa-seedling",
+              badge: "bg-[#F6EFEA] text-spice",
+              check: "text-spice",
+              items: ["Buah pala", "Biji pala", "Fuli", "Produk olahan"],
+            },
+            {
+              title: "🌱 Hasil Kebun Lain",
+              icon: "fa-solid fa-basket-shopping",
+              badge: "bg-slate-50 text-ink",
+              check: "text-ink",
+              items: ["Pisang", "Singkong", "Sayur", "Rempah lokal"],
+            },
+          ],
+          services: [
+            { title: "Surat Domisili", icon: "fa-solid fa-id-card", desc: "Pengajuan surat domisili secara online." },
+            { title: "Surat Usaha", icon: "fa-solid fa-briefcase", desc: "Permohonan surat keterangan usaha (SKU)." },
+            { title: "Surat Keterangan", icon: "fa-solid fa-file-circle-check", desc: "Beragam surat keterangan administrasi." },
+            { title: "Pengaduan Masyarakat", icon: "fa-solid fa-bullhorn", desc: "Laporkan keluhan dan aspirasi warga." },
+            { title: "Permohonan Administrasi", icon: "fa-solid fa-file-signature", desc: "Permohonan administrasi umum desa." },
+            { title: "Data Penduduk", icon: "fa-solid fa-database", desc: "Akses ringkasan data penduduk dan statistik." },
+          ],
+          newsCategories: ["Semua", "Pemerintahan", "Nelayan", "Perkebunan", "Kegiatan", "Pendidikan"],
+          newsFilter: "Semua",
+          news: [
+            {
+              category: "Pemerintahan",
+              date: "12 Mei 2026",
+              title: "Musyawarah Desa: Prioritas Program 2026",
+              excerpt: "Rencana kerja desa fokus pada pelayanan digital, penguatan UMKM, dan peningkatan akses wisata.",
+              image: "https://picsum.photos/id/1015/1200/800",
+            },
+            {
+              category: "Nelayan",
+              date: "03 Mei 2026",
+              title: "Peningkatan Kapasitas Nelayan & Keselamatan Melaut",
+              excerpt: "Pelatihan penggunaan alat keselamatan, informasi cuaca, dan manajemen hasil tangkapan.",
+              image: "https://picsum.photos/id/1011/1200/800",
+            },
+            {
+              category: "Perkebunan",
+              date: "21 Apr 2026",
+              title: "Panen Cengkeh & Pala: Standarisasi Mutu",
+              excerpt: "Penguatan pasca panen untuk meningkatkan nilai jual dan memperluas jaringan distribusi.",
+              image: "https://picsum.photos/id/1040/1200/800",
+            },
+            {
+              category: "Kegiatan",
+              date: "10 Apr 2026",
+              title: "Kerja Bakti Pesisir: Desa Bersih & Sehat",
+              excerpt: "Aksi bersih pantai melibatkan pemuda, nelayan, dan perangkat desa.",
+              image: "https://picsum.photos/id/1037/1200/800",
+            },
+            {
+              category: "Pendidikan",
+              date: "01 Apr 2026",
+              title: "Literasi Digital untuk Pelajar Desa Nanas",
+              excerpt: "Pelatihan penggunaan aplikasi belajar, keamanan data, dan produktivitas online.",
+              image: "https://picsum.photos/id/1005/1200/800",
+            },
+            {
+              category: "Pemerintahan",
+              date: "25 Mar 2026",
+              title: "Pelayanan Administrasi: Antrian Lebih Cepat",
+              excerpt: "Uji coba layanan berbasis formulir online untuk mempercepat proses administrasi warga.",
+              image: "https://picsum.photos/id/1003/1200/800",
+            },
+          ],
+          galleryFilters: ["Semua", "Pantai", "Nelayan", "Perkebunan", "Acara Desa"],
+          galleryFilter: "Semua",
+          gallery: [
+            {
+              tag: "Pantai",
+              title: "Panorama Pesisir",
+              caption: "Pagi hari di garis pantai.",
+              src: "https://picsum.photos/id/1011/1200/800",
+            },
+            {
+              tag: "Nelayan",
+              title: "Aktivitas Perahu",
+              caption: "Persiapan melaut.",
+              src: "https://picsum.photos/id/1025/1200/800",
+            },
+            {
+              tag: "Perkebunan",
+              title: "Kebun Kelapa",
+              caption: "Komoditas unggulan desa.",
+              src: "https://picsum.photos/id/1069/1200/800",
+            },
+            {
+              tag: "Acara Desa",
+              title: "Kegiatan Masyarakat",
+              caption: "Gotong royong dan kebersamaan.",
+              src: "https://picsum.photos/id/1027/1200/800",
+            },
+            {
+              tag: "Pantai",
+              title: "Drone View",
+              caption: "Sudut pandang udara pesisir.",
+              src: "https://picsum.photos/id/1018/1200/800",
+            },
+            {
+              tag: "Perkebunan",
+              title: "Rempah Lokal",
+              caption: "Cengkeh & pala sebagai identitas.",
+              src: "https://picsum.photos/id/1040/1200/800",
+            },
+          ],
+          yearOptions: ["2026", "2025", "2024"],
+          filters: { year: "2026", type: "kelapa", period: "bulan" },
+          chartLabel: "",
+          charts: { production: null, income: null },
+          get languageLabel() {
+            return this.language === "id" ? "Bahasa" : "English";
+          },
+          get filteredNews() {
+            if (this.newsFilter === "Semua") return this.news;
+            return this.news.filter((n) => n.category === this.newsFilter);
+          },
+          get filteredGallery() {
+            if (this.galleryFilter === "Semua") return this.gallery;
+            return this.gallery.filter((g) => g.tag === this.galleryFilter);
+          },
+          toggleLanguage() {
+            this.setLanguage(this.language === "id" ? "en" : "id");
+          },
+          setLanguage(l) {
+            this.language = l;
+          },
+          init() {
+            AOS.init({ once: true, duration: 700, easing: "ease-out-cubic" });
+            this.setupTime();
+            this.animateCounters();
+            this.initSwiper();
+            this.initCharts();
+          },
+          setupTime() {
+            const tick = () => {
+              const now = new Date();
+              const weekday = new Intl.DateTimeFormat("id-ID", { weekday: "short" }).format(now);
+              const date = new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short", year: "numeric" }).format(now);
+              const time = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(now);
+              this.timeLabel = `${weekday}, ${date} • ${time}`;
+            };
+            tick();
+            setInterval(tick, 1000);
+          },
+          animateCounters() {
+            const duration = 900;
+            const startTime = performance.now();
+            const startValues = this.stats.map(() => 0);
+            const endValues = this.stats.map((s) => s.value);
+            const step = (t) => {
+              const p = Math.min(1, (t - startTime) / duration);
+              this.stats = this.stats.map((s, i) => {
+                const val = Math.floor(startValues[i] + (endValues[i] - startValues[i]) * p);
+                return { ...s, current: val.toLocaleString("id-ID") };
+              });
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          },
+          initSwiper() {
+            new Swiper(".heroSwiper", {
+              loop: true,
+              speed: 900,
+              autoplay: { delay: 5200, disableOnInteraction: false },
+              effect: "fade",
+              fadeEffect: { crossFade: true },
+              navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+            });
+          },
+          initCharts() {
+            const productionCtx = document.getElementById("productionChart");
+            const incomeCtx = document.getElementById("incomeChart");
+            if (!productionCtx || !incomeCtx) return;
+
+            const baseOptions = {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: { intersect: false, mode: "index" },
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: "#475569", font: { weight: "600" }, maxRotation: 0, minRotation: 0, autoSkip: true },
+                },
+                y: { grid: { color: "rgba(148,163,184,0.35)" }, ticks: { color: "#475569", font: { weight: "600" } } },
+              },
+            };
+
+            this.charts.production = new Chart(productionCtx, {
+              type: "line",
+              data: { labels: [], datasets: [{ label: "Produksi", data: [], borderColor: "#0A5EB0", backgroundColor: "rgba(10,94,176,0.15)", fill: true, tension: 0.35, pointRadius: 3 }] },
+              options: baseOptions,
+            });
+
+            this.charts.income = new Chart(incomeCtx, {
+              type: "bar",
+              data: { labels: [], datasets: [{ label: "Pendapatan", data: [], backgroundColor: "rgba(27,142,63,0.82)", borderRadius: 10 }] },
+              options: baseOptions,
+            });
+
+            this.updateCharts();
+          },
+          updateCharts() {
+            const byMonth = {
+              labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+              kelapa: [88, 92, 95, 102, 110, 118, 123, 120, 114, 108, 101, 96],
+              cengkeh: [8, 10, 12, 14, 16, 22, 30, 42, 38, 26, 14, 10],
+              pala: [10, 11, 12, 13, 14, 16, 18, 22, 24, 20, 16, 12],
+              laut: [55, 52, 58, 61, 63, 66, 71, 76, 70, 64, 60, 57],
+            };
+            const byYear = {
+              labels: ["2024", "2025", "2026"],
+              kelapa: [980, 1120, 1280],
+              cengkeh: [260, 310, 340],
+              pala: [220, 260, 290],
+              laut: [620, 680, 740],
+            };
+
+            const set = this.filters.period === "bulan" ? byMonth : byYear;
+            const labels = set.labels;
+            const data = set[this.filters.type] || [];
+
+            const typeLabelMap = {
+              kelapa: "Kelapa",
+              cengkeh: "Cengkeh",
+              pala: "Pala",
+              laut: "Hasil Laut",
+            };
+            this.chartLabel = `${typeLabelMap[this.filters.type]} • ${this.filters.period === "bulan" ? this.filters.year : "Tren 3 Tahun"}`;
+
+            if (this.charts.production) {
+              this.charts.production.data.labels = labels;
+              this.charts.production.data.datasets[0].data = data;
+              this.charts.production.update();
+            }
+
+            if (this.charts.income) {
+              const multiplier = this.filters.type === "laut" ? 1.55 : this.filters.type === "kelapa" ? 1.2 : 1.35;
+              const income = data.map((v) => Math.round(v * multiplier));
+              this.charts.income.data.labels = labels;
+              this.charts.income.data.datasets[0].data = income;
+              this.charts.income.update();
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
